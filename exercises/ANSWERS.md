@@ -37,7 +37,7 @@ Mã sinh viên: 2A202603894
 1. Ở ngưỡng 0.85: 8 hit, trong đó 7 false hit, **false-hit rate 87,5%**. Khách có thể nhận trạng thái đơn, thông tin hoàn tiền hoặc mã giảm giá của trường hợp khác: trả lời sai và có thể lộ dữ liệu của người khác.
 2. Ở 0.95 có **0 hit**: hết false hit nhưng cache cũng vô dụng. Cặp near-miss cao nhất (0.930) còn giống hơn cặp paraphrase cao nhất (0.924), nên không ngưỡng nào tách được hai nhóm.
 3. Guard chỉ so các từ có chữ số, nên bỏ sót phủ định ("có" và "không"), ngày hoặc số viết bằng chữ ("thứ hai" và "thứ ba"), tên sản phẩm, địa danh, và câu hỏi giống nhau nhưng của hai khách khác nhau.
-4. Chưa đo với embedding thật (không dùng API key). Dự đoán: paraphrase được điểm cao hơn, nhưng near-miss chỉ khác vài chữ số cũng có thể rất cao, nên bẫy vẫn còn. Cần đo trước khi kết luận.
+4. Đo bằng `gemini-embedding-001`: ở ngưỡng 0.85 bẫy **nặng hơn về số lượng**, cả 8/8 near-miss đều hit (offline: 7), dù false-hit rate giảm còn 50% vì cả 8 paraphrase cũng hit (8/16 hit là sai). Điểm near-miss 0.860–0.950, paraphrase 0.930–0.996, hai khoảng vẫn chồng nhau. Ở 0.95 có 5 hit đúng, 0 false hit, nhưng near-miss cao nhất đạt 0.949996, sát ngưỡng, nên không an toàn để dựa vào. Entity guard ở 0.85 cho 8 hit đúng, 0 false hit trên tập 16 cặp này.
 
 ## Bài 6 · Log sampling
 
